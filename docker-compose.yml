@@ -1,0 +1,29 @@
+# RCPT behind a Cloudflare Tunnel.
+#   1. cp deploy/cloudflare/.env.example .env   and fill it in (see deploy/cloudflare/README.md)
+#   2. docker compose up -d
+# The RCPT container publishes NO ports: the only way in is through the tunnel.
+services:
+  rcpt:
+    build: .
+    restart: unless-stopped
+    environment:
+      RCPT_SETUP_TOKEN: ${RCPT_SETUP_TOKEN:?set RCPT_SETUP_TOKEN in .env}
+      # Only the cloudflared container can reach this service, so trusting its forwarded client IP is safe.
+      RCPT_TRUSTED_PROXIES: "*"
+    volumes:
+      - rcpt-data:/data
+    # For serial-console devices on Linux, pass the adapter through, e.g.:
+    # devices: ["/dev/ttyUSB0:/dev/ttyUSB0"]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?set TUNNEL_TOKEN in .env}
+    depends_on:
+      rcpt:
+        condition: service_healthy
+
+volumes:
+  rcpt-data:

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rcpt"
+description = "RCPT Network Orchestrator"
+requires-python = ">=3.11"
+version = "2.0.0"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pyjwt",
+    "SQLAlchemy",
+    "paramiko",
+    "Jinja2",
+    "pyserial",
+    "cryptography",
+]
+
+[project.optional-dependencies]
+desktop = ["pywebview"]
+qt = ["PySide6"]
+dev = [
+    "pytest",
+    "httpx",
+    "pyinstaller",
+]
+
+[project.scripts]
+rcpt-server = "rcpt.web.server:main"
+
+[project.gui-scripts]
+rcpt = "rcpt.desktop:run"
+rcpt-qt = "rcpt.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rcpt = ["web/static/**/*"]

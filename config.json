@@ -1,0 +1,9 @@
+{
+    "ssh_username": "admin",
+    "ssh_port": 22,
+    "default_subnet": "192.168.1.0/24",
+    "db_uri": "sqlite:///rcpt.db",
+    "template_dir": "templates/",
+    "timeout_seconds": 10,
+    "ssh_trust_first_use": true
+}

@@ -1,0 +1,56 @@
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# PyInstaller & Build Artifacts
+build/
+dist/
+*.manifest
+
+# Python Cache & Test Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local SQLite Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+*.egg-info/
+
+.venv/
+build/
+dist/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.db
+*.sqlite3
+
+
+# Frontend
+frontend/node_modules/
+
+# Local secrets
+.env
+RCPT_LINK.txt
+
+# Temp / tool folders
+.ccs-temp/
+*.bak
+
+# Large or private materials kept locally only
+materials/videos/
+materials/demo-data/
+*.mp4

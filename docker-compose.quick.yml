@@ -1,0 +1,26 @@
+# RCPT with a free "quick tunnel": no Cloudflare account, token or domain needed.
+# You get a random https://<words>.trycloudflare.com address that CHANGES every time cloudflared restarts,
+# and there is no Cloudflare Access login in front of it. Good for testing; use docker-compose.yml for real use.
+#
+#   docker compose -f docker-compose.quick.yml up -d --build
+#   docker compose -f docker-compose.quick.yml logs cloudflared     (look for the trycloudflare.com address)
+services:
+  rcpt:
+    build: .
+    restart: unless-stopped
+    environment:
+      RCPT_SETUP_TOKEN: ${RCPT_SETUP_TOKEN:?set RCPT_SETUP_TOKEN in .env}
+      RCPT_TRUSTED_PROXIES: "*"
+    volumes:
+      - rcpt-data:/data
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://rcpt:8470
+    depends_on:
+      rcpt:
+        condition: service_healthy
+
+volumes:
+  rcpt-data:
